@@ -9,8 +9,8 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Army Proxy</h3>
             <p className="text-secondary-300 text-sm leading-relaxed">
-              A modern proxy solution for military applications. 
-              Secure, reliable, and built for performance.
+              A modern proxy solution for military applications. Secure,
+              reliable, and built for performance.
             </p>
           </div>
 
@@ -19,24 +19,24 @@ export default function Footer() {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link 
-                  to="/" 
+                <Link
+                  to="/"
                   className="text-secondary-300 hover:text-white transition-colors text-sm"
                 >
                   Home
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/about" 
+                <Link
+                  to="/about"
                   className="text-secondary-300 hover:text-white transition-colors text-sm"
                 >
                   About
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/contact" 
+                <Link
+                  to="/contact"
                   className="text-secondary-300 hover:text-white transition-colors text-sm"
                 >
                   Contact

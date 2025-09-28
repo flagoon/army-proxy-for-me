@@ -1,6 +1,5 @@
-import React from 'react';
-import ArmyCard from '~/components/ArmyCard/ArmyCard';
-import armiesData from '~/data/main-armies-list.json';
+import ArmyCard from "~/components/ArmyCard/ArmyCard";
+import armiesData from "~/data/main-armies-list.json";
 
 interface Army {
   uid: string;
@@ -28,17 +27,18 @@ export default function MainPage() {
               Army Collection
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Explore the vast collection of armies from across the galaxy. 
-              Each faction brings unique strategies, technologies, and lore to the battlefield.
+              Explore the vast collection of armies from across the galaxy. Each
+              faction brings unique strategies, technologies, and lore to the
+              battlefield.
             </p>
             <div className="mt-4 flex justify-center items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
               <span className="flex items-center">
                 <div className="w-3 h-3 bg-primary-600 rounded-full mr-2"></div>
-                {armies.filter(army => army.official).length} Official Armies
+                {armies.filter((army) => army.official).length} Official Armies
               </span>
               <span className="flex items-center">
                 <div className="w-3 h-3 bg-secondary-400 rounded-full mr-2"></div>
-                {armies.filter(army => !army.official).length} Custom Armies
+                {armies.filter((army) => !army.official).length} Custom Armies
               </span>
               <span className="flex items-center">
                 <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
@@ -63,9 +63,13 @@ export default function MainPage() {
         <div className="container mx-auto px-4 py-6">
           <div className="text-center text-sm text-gray-500 dark:text-gray-400">
             <p>
-              Last updated: {new Date().toLocaleDateString()} | 
-              Total factions: {new Set(armies.map(army => army.factionName).filter(Boolean)).size} | 
-              Game systems supported: {new Set(armies.flatMap(army => army.enabledGameSystems)).size}
+              Last updated: {new Date().toLocaleDateString()} | Total factions:{" "}
+              {
+                new Set(armies.map((army) => army.factionName).filter(Boolean))
+                  .size
+              }{" "}
+              | Game systems supported:{" "}
+              {new Set(armies.flatMap((army) => army.enabledGameSystems)).size}
             </p>
           </div>
         </div>

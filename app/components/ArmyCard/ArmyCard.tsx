@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface Army {
   uid: string;
   name: string;
@@ -16,21 +14,22 @@ interface ArmyCardProps {
   army: Army;
 }
 
+// TODO: handle onError, remove description, handle images being black
 export default function ArmyCard({ army }: ArmyCardProps) {
   const imageUrl = army.coverImagePath || army.bannerImagePath;
-  
+
   return (
     <div className="card hover:shadow-lg transition-shadow duration-300 group">
       {/* Image Section */}
       {imageUrl && (
-        <div className="relative h-48 overflow-hidden rounded-t-lg">
+        <div className="relative h-48 overflow-hidden rounded-t-lg flex items-center justify-center">
           <img
             src={imageUrl}
             alt={army.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
-              target.style.display = 'none';
+              target.style.display = "none";
             }}
           />
           {army.official && (
@@ -40,14 +39,14 @@ export default function ArmyCard({ army }: ArmyCardProps) {
           )}
         </div>
       )}
-      
+
       {/* Content Section */}
       <div className="p-4">
         {/* Title */}
         <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
           {army.name}
         </h3>
-        
+
         {/* Faction Info */}
         {army.factionName && (
           <div className="mb-2">
@@ -61,12 +60,12 @@ export default function ArmyCard({ army }: ArmyCardProps) {
             )}
           </div>
         )}
-        
+
         {/* Description */}
         <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-3 leading-relaxed">
           {army.background}
         </p>
-        
+
         {/* Version */}
         <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
           <span className="text-xs text-gray-500 dark:text-gray-400">
