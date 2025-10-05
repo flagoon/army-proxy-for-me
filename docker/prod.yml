@@ -1,0 +1,33 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: army-proxy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: army_proxy
+      POSTGRES_USER: army_user
+      POSTGRES_PASSWORD: army_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d
+
+  # React Application (Production Build)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: army-proxy-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://army_user:army_password@postgres:5432/army_proxy
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

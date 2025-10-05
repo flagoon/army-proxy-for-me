@@ -9,7 +9,21 @@
     "typecheck": "react-router typegen && tsc",
     "format": "biome format --write .",
     "lint": "biome lint --write .",
-    "check": "biome check --write ."
+    "check": "biome check --write .",
+    "docker:dev:up": "docker-compose -f docker/dev.yml up -d",
+    "docker:dev:down": "docker-compose -f docker/dev.yml down",
+    "docker:dev:logs": "docker-compose -f docker/dev.yml logs -f",
+    "docker:dev:clean": "docker-compose -f docker/dev.yml down -v",
+    "docker:prod:up": "docker-compose -f docker/prod.yml up -d",
+    "docker:prod:down": "docker-compose -f docker/prod.yml down",
+    "docker:prod:logs": "docker-compose -f docker/prod.yml logs -f",
+    "docker:prod:build": "docker-compose -f docker/prod.yml build",
+    "docker:prod:clean": "docker-compose -f docker/prod.yml down -v",
+    "dev:full": "npm run docker:dev:up && npm run dev",
+    "dev:stop": "npm run docker:dev:down",
+    "prod:build": "npm run docker:prod:build",
+    "prod:start": "npm run docker:prod:up",
+    "prod:stop": "npm run docker:prod:down"
   },
   "dependencies": {
     "@react-router/node": "^7.9.2",
